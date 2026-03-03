@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAK TV | الموقع الرسمي</title>
+    <meta property="og:title" content="MAK TV | الموقع الرسمي">
+    <meta property="og:description" content="حمل أفضل تطبيق لمشاهدة القنوات والمباريات بثبات عالي.">
+    <meta property="og:image" content="https://i.ibb.co/xShj01h/MAK.jpg">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="settings.js" onerror="console.log('Settings file not found, using default links.')"></script> 
+
+    <style>
+        :root { --bg-main: #060b13; --bg-card: #0e1522; --primary-blue: #3b82f6; --text-white: #ffffff; --text-main: #ffffff; --text-gray: #9ca3af; --border-color: #1f2937; --btn-bg: #1f2937; --ribbon-bg: #00c4b4; }
+        [data-theme="light"] { --bg-main: #f3f4f6; --bg-card: #ffffff; --primary-blue: #2563eb; --text-white: #ffffff; --text-main: #111827; --text-gray: #4b5563; --border-color: #e5e7eb; --btn-bg: #d1d5db; --ribbon-bg: #0d9488; }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Cairo', sans-serif; background-color: var(--bg-main); color: var(--text-main); overflow-x: hidden; padding-bottom: 50px; transition: 0.3s; }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: var(--bg-main); position: sticky; top: 0; z-index: 100; transition: 0.3s; }
+        .nav-left { display: flex; gap: 10px; }
+        .nav-btn { background: var(--btn-bg); color: var(--text-main); border: none; padding: 8px 15px; border-radius: 12px; cursor: pointer; font-family: 'Cairo', sans-serif; transition: 0.3s; }
+        .btn-blue { background-color: var(--primary-blue); color: #fff !important; font-weight: bold; }
+        .logo-area { display: flex; align-items: center; gap: 8px; }
+        .logo-text { font-size: 1.1rem; font-weight: 900; color: var(--text-main); white-space: nowrap; letter-spacing: 1px; }
+        .logo-img { height: 35px; width: auto; border-radius: 4px; display: block; }
+        .container { padding: 20px; max-width: 600px; margin: 0 auto; }
+        .download-section { text-align: center; margin-top: 20px; margin-bottom: 30px; }
+        .download-section h2 { font-size: 2.5rem; margin-bottom: 10px; font-weight: 900; }
+        .download-desc { color: var(--text-gray); margin-bottom: 30px; font-size: 1rem; line-height: 1.5; }
+        .dl-button { display: flex; justify-content: space-between; align-items: center; width: 100%; background-color: var(--primary-blue); border: none; border-radius: 16px; padding: 15px 20px; color: white; font-family: 'Cairo', sans-serif; font-weight: bold; font-size: 1.1rem; margin-bottom: 15px; cursor: pointer; position: relative; overflow: hidden; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .dl-button:active { transform: scale(0.98); }
+        .btn-player { background-color: #2563eb; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-ios { background-color: #1c1c1e; border: 1px solid rgba(255,255,255,0.2); }
+        .btn-web { background: linear-gradient(45deg, #FF512F 0%, #DD2476 100%); border: 1px solid rgba(255,255,255,0.2); }
+        .dl-button i { font-size: 1.6rem; }
+        [dir="rtl"] .dl-text { text-align: right; margin-right: 15px; } [dir="ltr"] .dl-text { text-align: left; margin-left: 15px; }
+        .dl-sub { display: block; font-size: 0.75rem; opacity: 0.8; font-weight: normal; margin-top: 2px; }
+        .ribbon { position: absolute; top: 12px; background: var(--ribbon-bg); color: #fff; padding: 5px 30px; font-size: 0.7rem; font-weight: bold; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        [dir="rtl"] .ribbon { left: -25px; transform: rotate(-45deg); } [dir="ltr"] .ribbon { right: -25px; transform: rotate(45deg); }
+        .stats-container { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; background: var(--bg-card); padding: 15px; border-radius: 12px; border: 1px solid var(--border-color); }
+        .stat-item { text-align: center; flex: 1; }
+        .stat-num { display: block; font-size: 1.3rem; font-weight: bold; color: var(--ribbon-bg); min-height: 30px; }
+        .stat-label { font-size: 0.8rem; color: var(--text-gray); }
+        .code-section { margin-top: 10px; text-align: center; margin-bottom: 40px; }
+        .code-label { color: var(--text-gray); margin-bottom: 10px; display: block; font-size: 0.9rem; }
+        .code-box { background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; color: var(--text-main); }
+        .code-number { font-size: 1.6rem; font-weight: bold; letter-spacing: 2px; color: var(--text-main); }
+        .copy-btn { background-color: var(--btn-bg); color: var(--text-main); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: 'Cairo', sans-serif; }
+        .feature-card { background-color: var(--bg-card); border-radius: 16px; padding: 30px 20px; text-align: center; margin-bottom: 20px; border: 1px solid var(--border-color); }
+        .feature-icon { font-size: 2.5rem; color: var(--primary-blue); margin-bottom: 15px; }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 10px; font-weight: bold; }
+        .feature-card p { color: var(--text-gray); line-height: 1.6; font-size: 0.95rem; }
+        footer { margin-top: 30px; text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); }
+        .social-icons { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; }
+        .social-btn { width: 45px; height: 45px; border-radius: 50%; background: var(--btn-bg); display: flex; align-items: center; justify-content: center; color: var(--text-main); text-decoration: none; font-size: 1.5rem; transition: 0.3s; }
+        .social-btn:hover { background-color: #0088cc; color: #fff; transform: translateY(-3px); }
+        .brand-pill { background-color: #000; color: #fff; padding: 5px 15px; border-radius: 20px; display: inline-flex; align-items: center; gap: 8px; margin-bottom: 15px; font-weight: bold; font-size: 0.9rem; }
+        .dev-credit { font-size: 0.8rem; color: var(--text-gray); margin-top: 5px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <button class="nav-btn btn-blue" id="btn-download-nav" onclick="document.getElementById('link-mobile').click()">تحميل</button>
+            <button class="nav-btn" onclick="toggleTheme()"><i class="fas fa-moon" id="theme-icon"></i></button>
+            <button class="nav-btn" onclick="cycleLanguage()" id="lang-btn">EN</button>
+        </div>
+        <div class="logo-area">
+            <div class="logo-text">MAK TV</div>
+            <img src="logo.jpg" alt="MAK TV" class="logo-img" onerror="this.style.display='none'">
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="download-section">
+            <h2 id="hero-title">بلا حدود</h2>
+            <p class="download-desc" id="hero-desc">تطبيق MAK TV يمنحك الوصول إلى عالم من القنوات والمحتوى الترفيهي مباشرة على جهازك.</p>
+
+            <a href="https://t.me/AllAM_TV74/727?single" target="_blank" id="link-mobile" class="dl-button">
+                <div class="ribbon" id="ribbon-text">موصى به</div>
+                <div class="dl-text">
+                    <span id="btn-mobile-title">تحميل للهاتف</span>
+                    <span class="dl-sub" id="btn-mobile-sub">نسخة الهاتف الرسمية (64-bit)</span>
+                </div>
+                <i class="fas fa-mobile-alt"></i>
+            </a>
+
+            <a href="https://t.me/AllAM_TVV/2138" target="_blank" id="link-player" class="dl-button btn-player">
+                <div class="dl-text">
+                    <span id="btn-player-title">تحميل المشغل</span>
+                    <span class="dl-sub" id="btn-player-sub">مشغل خارجي (xPola Player)</span>
+                </div>
+                <i class="fas fa-play-circle"></i>
+            </a>
+
+            <a href="https://mak-ioss.netlify.app/" target="_blank" class="dl-button btn-web">
+                <div class="dl-text">
+                    <span id="btn-web-title">دخول التطبيق (ايفون)</span>
+                    <span class="dl-sub" id="btn-web-sub">مشاهدة مباشرة (نسخة الويب)</span>
+                </div>
+                <i class="fas fa-globe"></i>
+            </a>
+
+            <a href="https://apps.apple.com/sa/app/vlc-media-player/id650377962?l=ar" target="_blank" class="dl-button btn-ios">
+                <div class="dl-text">
+                    <span id="btn-ios-title">تحميل مشغل الايفون</span>
+                    <span class="dl-sub" id="btn-ios-sub">مشغل خارجي (VLC)</span>
+                </div>
+                <i class="fab fa-app-store-ios"></i>
+            </a>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-num" id="visit-count"><i class="fas fa-spinner fa-spin" style="font-size:1rem;"></i></span>
+                    <span class="stat-label" id="lbl-visits">زيارة للموقع</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num" id="stat-users">+12K</span>
+                    <span class="stat-label" id="lbl-users">مستخدم نشط</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-num" id="stat-rating">4.9</span>
+                    <span class="stat-label" id="lbl-rating">تقييم</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <label class="code-label" id="lbl-code-app">كود الداونلودر للتطبيق (App)</label>
+            <div class="code-box">
+                <div class="code-number" id="appCode">4236961</div>
+                <button class="copy-btn" onclick="copyText('appCode')">
+                    <i class="far fa-copy"></i> <span class="copy-text">نسخ</span>
+                </button>
+            </div>
+            <div class="code-box">
+                <div class="code-number" id="appCode2">7650050</div>
+                <button class="copy-btn" onclick="copyText('appCode2')">
+                    <i class="far fa-copy"></i> <span class="copy-text">نسخ</span>
+                </button>
+            </div>
+
+            <label class="code-label" style="margin-top: 20px;" id="lbl-code-player">كود الداونلودر للمشغل (Player)</label>
+            <div class="code-box">
+                <div class="code-number" id="playerCode">7722903</div>
+                <button class="copy-btn" onclick="copyText('playerCode')">
+                    <i class="far fa-copy"></i> <span class="copy-text">نسخ</span>
+                </button>
+            </div>
+            <div class="code-box">
+                <div class="code-number" id="playerCode2">187153</div>
+                <button class="copy-btn" onclick="copyText('playerCode2')">
+                    <i class="far fa-copy"></i> <span class="copy-text">نسخ</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="feature-card"><i class="fas fa-tachometer-alt feature-icon"></i><h3 id="feat-1-title">سرعة فائقة</h3><p id="feat-1-desc">مشاهدة بدون تقطيع وتجربة مستخدم سلسة جداً على جميع الأجهزة.</p></div>
+        <div class="feature-card"><i class="fas fa-tv feature-icon"></i><h3 id="feat-2-title">جودة عالية</h3><p id="feat-2-desc">استمتع بجودة 4K و Full HD لأفضل تجربة مشاهدة ممكنة.</p></div>
+        <div class="feature-card"><i class="fas fa-shield-alt feature-icon"></i><h3 id="feat-3-title">آمن ومستقر</h3><p id="feat-3-desc">نظام حماية متطور لضمان بث مستقر وآمن لجميع المستخدمين.</p></div>
+
+        <footer>
+            <div class="brand-pill">MAK TV <img src="logo.jpg" style="width: 18px; height: auto; border-radius: 4px;" onerror="this.style.display='none'"></div>
+            <div class="social-icons">
+                <a href="https://t.me/AllAM_TV74" target="_blank" class="social-btn" id="link-telegram">
+                    <i class="fab fa-telegram-plane"></i>
+                </a>
+            </div>
+            <p class="copyright">© 2026 MAK TV <span id="rights">جميع الحقوق محفوظة.</span></p>
+            <p class="dev-credit">MOATAZ AllAM</p>
+        </footer>
+    </div>
+
+    <script>
+        // === تحديث الروابط بناءً على الإعدادات إذا وجدت، وإلا استخدام الروابط الجديدة ===
+        document.addEventListener('DOMContentLoaded', () => {
+            // ملاحظة: الروابط الجديدة تم وضعها مباشرة في HTML لضمان العمل
+            if (typeof siteSettings !== 'undefined') {
+                // نحدث فقط الأكواد والإحصائيات من الملف الخارجي
+                if(siteSettings.appCode) document.getElementById('appCode').innerText = "4236961"; 
+                // تم تحديث الكود الافتراضي هنا أيضاً
+                if(siteSettings.playerCode) document.getElementById('playerCode').innerText = "7722903";
+                if(siteSettings.activeUsers) document.getElementById('stat-users').innerText = siteSettings.activeUsers;
+                if(siteSettings.rating) document.getElementById('stat-rating').innerText = siteSettings.rating;
+            }
+        });
+
+        // عداد الزيارات
+        const namespace = 'maktv_real_site_v1'; 
+        const key = 'visits';
+        function fetchVisitCount() {
+            const counterElement = document.getElementById('visit-count');
+            fetch(`https://api.countapi.xyz/hit/${namespace}/${key}`)
+                .then(response => response.json())
+                .then(data => { counterElement.innerText = data.value; })
+                .catch(err => {
+                    let localCount = localStorage.getItem('localVisits') || 1;
+                    localCount++;
+                    localStorage.setItem('localVisits', localCount);
+                    counterElement.innerText = localCount; 
+                });
+        }
+        document.addEventListener('DOMContentLoaded', fetchVisitCount);
+
+        function copyText(elementId) { var text = document.getElementById(elementId).innerText; navigator.clipboard.writeText(text).then(function() { var btns = document.querySelectorAll('.copy-btn'); btns.forEach(btn => { if(btn.getAttribute('onclick').includes(elementId)) { const span = btn.querySelector('.copy-text'); const originalText = span.innerText; span.innerText = (currentLang === 'ar') ? 'تم' : 'Done'; btn.style.backgroundColor = '#059669'; setTimeout(function() { span.innerText = originalText; btn.style.backgroundColor = ''; }, 2000); } }); }); }
+        function toggleTheme() { const html = document.documentElement; const icon = document.getElementById('theme-icon'); if (html.getAttribute('data-theme') === 'dark') { html.setAttribute('data-theme', 'light'); icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); } else { html.setAttribute('data-theme', 'dark'); icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); } }
+        
+        const languages = ['ar', 'en', 'fr']; let currentLangIndex = 0; let currentLang = 'ar';
+        const translations = { 
+            ar: { 
+                dir: 'rtl', langBtn: 'EN', navDownload: 'تحميل', heroTitle: 'بلا حدود', heroDesc: 'تطبيق MAK TV يمنحك الوصول إلى عالم من القنوات والمحتوى الترفيهي مباشرة على جهازك.', 
+                btnMobile: 'تحميل للهاتف', btnMobileSub: 'نسخة الهاتف الرسمية (64-bit)', 
+                btnPlayer: 'تحميل المشغل', btnPlayerSub: 'مشغل خارجي (xPola Player)', 
+                btnWeb: 'دخول التطبيق (ايفون)', btnWebSub: 'مشاهدة مباشرة (نسخة الويب)',
+                btnIos: 'تحميل مشغل الايفون', btnIosSub: 'مشغل خارجي (VLC)',
+                ribbon: 'موصى به', lblVisits: 'زيارة للموقع', lblUsers: 'مستخدم نشط', lblRating: 'تقييم', codeApp: 'كود الداونلودر للتطبيق (App)', codePlayer: 'كود الداونلودر للمشغل (Player)', copy: 'نسخ', f1Title: 'سرعة فائقة', f1Desc: 'مشاهدة بدون تقطيع وتجربة مستخدم سلسة جداً على جميع الأجهزة.', f2Title: 'جودة عالية', f2Desc: 'استمتع بجودة 4K و Full HD لأفضل تجربة مشاهدة ممكنة.', f3Title: 'آمن ومستقر', f3Desc: 'نظام حماية متطور لضمان بث مستقر وآمن لجميع المستخدمين.', rights: 'جميع الحقوق محفوظة.' 
+            }, 
+            en: { 
+                dir: 'ltr', langBtn: 'FR', navDownload: 'Download', heroTitle: 'No Limits', heroDesc: 'MAK TV app gives you access to a world of channels and entertainment directly on your device.', 
+                btnMobile: 'Download for Mobile', btnMobileSub: 'Official Mobile Version (64-bit)', 
+                btnPlayer: 'Download Player', btnPlayerSub: 'External Player (xPola)', 
+                btnWeb: 'Launch Web App (iOS)', btnWebSub: 'Direct Watch (Web Version)',
+                btnIos: 'Download iOS Player', btnIosSub: 'External Player (VLC)',
+                ribbon: 'Recommended', lblVisits: 'Site Visits', lblUsers: 'Active Users', lblRating: 'Rating', codeApp: 'Downloader Code (App)', codePlayer: 'Downloader Code (Player)', copy: 'Copy', f1Title: 'Super Speed', f1Desc: 'Seamless viewing experience with no buffering on all devices.', f2Title: 'High Quality', f2Desc: 'Enjoy 4K and Full HD quality for the best viewing experience.', f3Title: 'Safe & Stable', f3Desc: 'Advanced security system ensuring stable streaming for all users.', rights: 'All rights reserved.' 
+            }, 
+            fr: { 
+                dir: 'ltr', langBtn: 'AR', navDownload: 'Télécharger', heroTitle: 'Sans Limites', heroDesc: 'L\'application MAK TV vous donne accès à un monde de chaînes et de divertissement directement sur votre appareil.', 
+                btnMobile: 'Pour Mobile', btnMobileSub: 'Version Mobile Officielle (64-bit)', 
+                btnPlayer: 'Télécharger Lecteur', btnPlayerSub: 'Lecteur Externe (xPola)', 
+                btnWeb: 'Ouvrir Web App (iOS)', btnWebSub: 'Regarder Directement (Web)',
+                btnIos: 'Lecteur pour iPhone', btnIosSub: 'Lecteur Externe (VLC)',
+                ribbon: 'Recommandé', lblVisits: 'Visites du site', lblUsers: 'Utilisateurs Actifs', lblRating: 'Évaluation', codeApp: 'Code Downloader (App)', codePlayer: 'Code Downloader (Player)', copy: 'Copier', f1Title: 'Vitesse Super', f1Desc: 'Expérience de visionnage fluide sans coupure sur tous les appareils.', f2Title: 'Haute Qualité', f2Desc: 'Profitez de la qualité 4K et Full HD pour la meilleure expérience.', f3Title: 'Sûr et Stable', f3Desc: 'Système de sécurité avancé assurant un streaming stable pour tous.', rights: 'Tous droits réservés.' 
+            } 
+        };
+        
+        function cycleLanguage() { currentLangIndex = (currentLangIndex + 1) % languages.length; currentLang = languages[currentLangIndex]; applyLanguage(currentLang); }
+        function applyLanguage(lang) { 
+            const t = translations[lang]; const html = document.documentElement; html.setAttribute('dir', t.dir); 
+            document.getElementById('lang-btn').innerText = t.langBtn; 
+            document.getElementById('btn-download-nav').innerText = t.navDownload; 
+            document.getElementById('hero-title').innerText = t.heroTitle; 
+            document.getElementById('hero-desc').innerText = t.heroDesc; 
+            
+            document.getElementById('btn-mobile-title').innerText = t.btnMobile; 
+            document.getElementById('btn-mobile-sub').innerText = t.btnMobileSub; 
+            document.getElementById('btn-player-title').innerText = t.btnPlayer; 
+            document.getElementById('btn-player-sub').innerText = t.btnPlayerSub; 
+            
+            // ترجمة الأزرار الجديدة
+            document.getElementById('btn-web-title').innerText = t.btnWeb;
+            document.getElementById('btn-web-sub').innerText = t.btnWebSub;
+            document.getElementById('btn-ios-title').innerText = t.btnIos;
+            document.getElementById('btn-ios-sub').innerText = t.btnIosSub;
+            
+            document.getElementById('ribbon-text').innerText = t.ribbon; 
+            document.getElementById('lbl-visits').innerText = t.lblVisits; 
+            document.getElementById('lbl-users').innerText = t.lblUsers; 
+            document.getElementById('lbl-rating').innerText = t.lblRating; 
+            document.getElementById('lbl-code-app').innerText = t.codeApp; 
+            document.getElementById('lbl-code-player').innerText = t.codePlayer; 
+            document.querySelectorAll('.copy-text').forEach(el => el.innerText = t.copy); 
+            document.getElementById('feat-1-title').innerText = t.f1Title; 
+            document.getElementById('feat-1-desc').innerText = t.f1Desc; 
+            document.getElementById('feat-2-title').innerText = t.f2Title; 
+            document.getElementById('feat-2-desc').innerText = t.f2Desc; 
+            document.getElementById('feat-3-title').innerText = t.f3Title; 
+            document.getElementById('feat-3-desc').innerText = t.f3Desc; 
+            document.getElementById('rights').innerText = t.rights; 
+        }
+    </script>
+</body>
+</html>
